@@ -56,6 +56,8 @@
 \RequirePackage[automark,markcase=ignoreuppercase]{scrlayer-scrpage}
 \RequirePackage[yyyymmdd]{datetime}
 \RequirePackage{booktabs,cellspace,multicol}
+
+
 %<------------- define important words ------------------------------------->
 \InputIfFileExists{tkz-doc.cfg}{\typeout{Local configuration file tkz-doc.cfg found and used}}{\typeout{tkz-doc.cfg not found}} %<-------------------------------------------------------------------------->
 \pagestyle{scrheadings}
@@ -65,6 +67,7 @@
 \ihead{\textcolor{sectioncolor}{\headmark}}
 \rofoot{\textcolor{sectioncolor}{\tkznamecollection}}
 \lofoot{\textcolor{sectioncolor}{\tkznameofpack}}
+\cfoot{\textcolor{sectioncolor}{\href{mailto:582703508@qq.com}{翻译：金永权\quad582703508@qq.com}}}
 
 \automark[subsection]{section}
 \KOMAoptions{headsepline=.4pt}

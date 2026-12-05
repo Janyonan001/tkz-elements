@@ -56,13 +56,14 @@
 
 \usepackage[colorlinks,pdfencoding=auto, psdextra]{hyperref}
 \hypersetup{
-    linkcolor=black,
-    citecolor=Green,
-    filecolor=Mulberry,
-    urlcolor=orange,
-    menucolor=black,
-    runcolor=Mulberry,
-    linkbordercolor=black,
+	linktoc=page,% 目录中链接页码而不是章节标题 
+    linkcolor=cyan,% 内部链接的颜色（如目录、章节跳转、图表引用 \ref），这里设置为青色
+    citecolor=Green,% 文献引用边框颜色。
+    filecolor=Mulberry,% 指向外部本地文件的链接颜色，设置为桑葚色（一种紫红色）
+    urlcolor=orange,% 外部网页链接（URL）的颜色，设置为橙色
+    menucolor=black,% PDF 菜单链接的颜色（极少使用）
+    runcolor=Mulberry,% 运行外部应用程序的链接颜色
+    linkbordercolor=black,% 第一行开启了 colorlinks，以下这些 *bordercolor 的设置实际上不会生效。
     citebordercolor=Green,
     filebordercolor=Mulberry,
     urlbordercolor=NavyBlue,
