@@ -1,0 +1,82 @@
+% !TEX TS-program = lualatex
+\documentclass{article}
+
+\usepackage{xcolor}
+\usepackage{tkz-euclide}
+\usepackage{tkz-elements}
+
+
+\begin{document}
+
+\directlua{
+init_elements()
+z.A = point(-2, -1)
+z.B = point(4, 0)
+L.AB = line(z.A, z.B)
+%L.AB = L.AB:swap_line() --[[交换直线方向]]
+z.F = point(0, 3)
+CO.HY = conic(z.F, L.AB, 2)
+curve = CO.HY:points(-5, 4, 50)
+curveb = CO.HY:points(-5, 4, 50, "swap")
+--[[使用swap得到的曲线与原曲线方向相反]]
+z.K = CO.HY.K --[[准线与主轴的交点]]
+z.S = CO.HY.vertex --[[双曲线的顶点]]
+z.O = CO.HY.center --[[双曲线的中心]]
+L.AF = line (z.F,z.A)
+z.P = intersection(L.AF,CO.HY)
+z.Pp = L.AB:projection(z.P)
+local len1 = tkz.length(z.Pp,z.K) --[[变量名不能带下划线？]]
+L.BF = line (z.F,z.B)
+z.Q = intersection(L.BF,CO.HY)
+z.Qp = L.AB:projection(z.Q)
+local len2 = tkz.length(z.Qp,z.K)
+PQ = CO.HY:points(-len1,len2,50)
+
+
+}
+
+\begin{tikzpicture}
+\tkzGetNodes
+\tkzDrawCoordinates[smooth,cyan,->](curve)
+\tkzDrawCoordinates[smooth,cyan,->](curveb)
+\tkzDrawCoordinates[smooth,red,->](PQ)
+
+\tkzDrawLines(A,B F,K)
+\tkzDrawPoints(A,B,F,K,S)
+\tkzLabelPoints(A,B,F,K,S)
+\tkzDrawSegments[dashed,purple](P,P' Q,Q' A,F B,F)
+\end{tikzpicture}
+
+\directlua{
+init_elements()
+z.A = point(-2, -1)
+z.B = point(4, 0)
+z.F = point(1, 3)
+L.dir = line(z.A, z.B)
+CO.PA = conic(z.F, L.dir, 1)
+PA.curve = CO.PA:points(-4, 3, 50)
+z.K = CO.PA.K
+z.S = CO.PA.vertex
+L.AF = line(z.A, z.F)
+L.BF = line(z.B, z.F)
+z.U = intersection(CO.PA, L.AF)
+z.V = intersection(CO.PA, L.BF)
+part = CO.PA:points(-4, 3, 50)
+z.HU = L.dir:projection(z.U)
+z.HV = L.dir:projection(z.V)
+local ta = tkz.length(z.HU, z.K)
+local tb = tkz.length(z.HV, z.K)
+PA.curvered = CO.PA:points(-ta, tb, 20)}
+\begin{tikzpicture}
+\tkzGetNodes
+\tkzDrawCoordinates[smooth](PA.curve)
+\tkzDrawCoordinates[smooth,red,
+thick](PA.curvered)
+\tkzDrawLines(A,B K,F)
+\tkzDrawPoints(A,B,F,K,S,HU,HV)
+\tkzDrawPoints[red](U,V)
+\tkzLabelPoints[red](U,V)
+\tkzLabelPoints(A,B,F,K,S)
+\end{tikzpicture}
+
+\end{document}
